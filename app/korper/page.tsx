@@ -1,22 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Barlow_Condensed, Manrope } from "next/font/google";
 import { InstagramIcon, MapPinIcon, WebsiteIcon } from "@/components/Icons";
 import { KorperCta, KorperViewTracker, WhatsAppBrandIcon, WhatsAppIcon } from "@/components/korper/KorperInteractions";
 import { buildWhatsAppUrl, doctor, KORPER_WHATSAPP_MESSAGE } from "@/data/site";
 import styles from "./korper.module.css";
-
-const displayFont = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-korper-display"
-});
-
-const bodyFont = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-korper-body"
-});
 
 const APPOINTMENT_URL = buildWhatsAppUrl(KORPER_WHATSAPP_MESSAGE);
 const title = "Dr. Pedro Machado + Körper | Saúde, Composição Corporal e Performance";
@@ -123,7 +110,8 @@ function BrandLockup({ light = false }: { light?: boolean }) {
 
 export default function KorperLandingPage() {
   return (
-    <div className={`${styles.page} ${displayFont.variable} ${bodyFont.variable}`}>
+    <div className={styles.page} style={{ "--font-korper-display": '"Barlow Condensed", "Arial Narrow", "Liberation Sans Narrow", sans-serif', "--font-korper-body": '"Manrope", Arial, sans-serif' } as React.CSSProperties}>
+      <style>{`@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");`}</style>
       <KorperViewTracker />
 
       <section id="korper-hero" className={styles.hero}>
